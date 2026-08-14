@@ -1,0 +1,198 @@
+<section class="purelane-proof" id="proof">
+  <div class="purelane-proof__wrap">
+
+    <div class="purelane-proof__card">
+
+      <div class="purelane-proof__main">
+
+        <div class="purelane-proof__content">
+          <span class="purelane-proof__kicker">Why it works</span>
+
+          <h2>
+            Tough on grime.<br>
+            Gentle on everything else.
+          </h2>
+
+          <p>
+            Every formula is built on plant-derived cleansers and essential oils.
+            It behaves exactly like the cleaner you are used to, minus the things
+            you never signed up for.
+          </p>
+
+          <a
+            href="#ingredients"
+            class="purelane-proof__button"
+          >
+            See the ingredient list
+            <span>→</span>
+          </a>
+        </div>
+
+
+        <div class="purelane-proof__product">
+
+          <div class="purelane-proof__product-frame">
+
+            <div class="purelane-proof__slide is-active">
+              <span
+                class="pimg p-kitchen"
+                role="img"
+                aria-label="Purelane foaming kitchen cleaner"
+              ></span>
+            </div>
+
+            <div class="purelane-proof__slide">
+              <span
+                class="pimg p-tap"
+                role="img"
+                aria-label="Purelane tap cleaner and limescale remover"
+              ></span>
+            </div>
+
+            <div class="purelane-proof__slide">
+              <span
+                class="pimg p-laundry"
+                role="img"
+                aria-label="Purelane non-toxic laundry detergent"
+              ></span>
+            </div>
+
+            <div class="purelane-proof__slide">
+              <span
+                class="pimg p-toilet"
+                role="img"
+                aria-label="Purelane non-toxic toilet cleaner"
+              ></span>
+            </div>
+
+            <div class="purelane-proof__slide">
+              <span
+                class="pimg p-floor"
+                role="img"
+                aria-label="Purelane natural herbal floor cleaner"
+              ></span>
+            </div>
+
+            <div class="purelane-proof__slide">
+              <span
+                class="pimg p-dish"
+                role="img"
+                aria-label="Purelane organic dishwash liquid gel"
+              ></span>
+            </div>
+
+          </div>
+
+          <div class="purelane-proof__caption">
+            <strong>Kitchen cleaner</strong>
+            <span>Foam lifts grease, no scrubbing</span>
+          </div>
+
+          <div class="purelane-proof__dots">
+            <button class="is-active" type="button" aria-label="Product 1"></button>
+            <button type="button" aria-label="Product 2"></button>
+            <button type="button" aria-label="Product 3"></button>
+            <button type="button" aria-label="Product 4"></button>
+            <button type="button" aria-label="Product 5"></button>
+            <button type="button" aria-label="Product 6"></button>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="purelane-proof__stats">
+
+        <div class="purelane-proof__stat">
+          <div class="purelane-proof__ring">99.9%</div>
+          <h5>Germ kill</h5>
+          <p>Tested against germs and bacteria</p>
+        </div>
+
+        <div class="purelane-proof__stat">
+          <div class="purelane-proof__ring">0%</div>
+          <h5>Sulphates</h5>
+          <p>No SLS, chlorine or parabens</p>
+        </div>
+
+        <div class="purelane-proof__stat">
+          <div class="purelane-proof__ring">100%</div>
+          <h5>Plant based</h5>
+          <p>Cleansers derived from plants</p>
+        </div>
+
+        <div class="purelane-proof__stat">
+          <div class="purelane-proof__ring">4.8</div>
+          <h5>Rated</h5>
+          <p>Across 8,000+ verified reviews</p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<script>
+  (() => {
+    const section = document.querySelector('#proof');
+
+    if (!section) return;
+
+    const slides = section.querySelectorAll('.purelane-proof__slide');
+    const dots = section.querySelectorAll('.purelane-proof__dots button');
+    const title = section.querySelector('.purelane-proof__caption strong');
+    const note = section.querySelector('.purelane-proof__caption span');
+
+    const products = [
+      ['Kitchen cleaner', 'Foam lifts grease, no scrubbing'],
+      ['Tap & limescale', 'Melts hard water stains'],
+      ['Laundry detergent', 'Tough on odour, soft on fabric'],
+      ['Toilet cleaner', 'Kills 99.9% of germs'],
+      ['Floor cleaner', 'Neem powered, pet safe'],
+      ['Dishwash gel', 'Cuts grease, kind to hands']
+    ];
+
+    let current = 0;
+
+    function showProduct(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === index);
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === index);
+      });
+
+      title.textContent = products[index][0];
+      note.textContent = products[index][1];
+
+      current = index;
+    }
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        showProduct(index);
+      });
+    });
+
+    setInterval(() => {
+      showProduct((current + 1) % slides.length);
+    }, 3200);
+  })();
+</script>
+
+
+{% schema %}
+{
+  "name": "Purelane Why It Works",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Purelane Why It Works"
+    }
+  ]
+}
+{% endschema %}

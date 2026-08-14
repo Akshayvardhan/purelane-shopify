@@ -1,0 +1,201 @@
+<section class="purelane-assignment-hero">
+  <div class="purelane-hero-grid">
+
+    <div class="purelane-hero-copy">
+      <h1>
+        Clean<br>
+        That<br>
+        <span>Lasts</span>
+      </h1>
+
+      <div class="purelane-rule">
+        <i></i>
+        <span>✦</span>
+        <i></i>
+      </div>
+
+      <p>
+        Homecare that works on the toughest grime, made from plants.
+        Kind to your home, your family and the world outside it.
+      </p>
+
+      <div class="purelane-hero-cta">
+        <a
+          href="{{ section.settings.primary_link | default: routes.all_products_collection_url }}"
+          class="purelane-btn purelane-btn-primary"
+        >
+          {{ section.settings.primary_text }}
+          <span>→</span>
+        </a>
+
+        <a
+          href="{{ section.settings.secondary_link | default: '#how' }}"
+          class="purelane-btn purelane-btn-ghost"
+        >
+          {{ section.settings.secondary_text }}
+        </a>
+      </div>
+    </div>
+
+    <div class="purelane-hero-product">
+
+      <div class="purelane-product-stage" id="purelane-product-stage">
+
+        <div class="purelane-product-slide is-active">
+
+          <span
+            class="purelane-product purelane-kitchen"
+            role="img"
+            aria-label="Purelane kitchen cleaner"
+          ></span>
+
+          <div class="purelane-price-card">
+            <span class="price-label">Single bottle</span>
+            <div class="price-row">
+              <strong>₹200</strong>
+              <s>₹299</s>
+            </div>
+            <span class="price-save">33% off</span>
+          </div>
+
+        </div>
+
+        <div class="purelane-product-slide">
+
+          <span
+            class="purelane-product purelane-tap"
+            role="img"
+            aria-label="Purelane tap cleaner"
+          ></span>
+
+          <span
+            class="purelane-product purelane-kitchen"
+            role="img"
+            aria-label="Purelane kitchen cleaner"
+          ></span>
+
+          <div class="purelane-price-card">
+            <span class="price-label">Any 2 products</span>
+            <div class="price-row">
+              <strong>₹349</strong>
+              <s>₹598</s>
+            </div>
+            <span class="price-save">Save ₹249</span>
+          </div>
+
+        </div>
+
+        <div class="purelane-product-slide">
+
+          <span
+            class="purelane-product purelane-tap"
+            role="img"
+            aria-label="Purelane tap cleaner"
+          ></span>
+
+          <span
+            class="purelane-product purelane-metal"
+            role="img"
+            aria-label="Purelane metal cleaner"
+          ></span>
+
+          <span
+            class="purelane-product purelane-kitchen"
+            role="img"
+            aria-label="Purelane kitchen cleaner"
+          ></span>
+
+          <div class="purelane-price-card">
+            <span class="price-label">Any 3 products</span>
+            <div class="price-row">
+              <strong>₹499</strong>
+              <s>₹897</s>
+            </div>
+            <span class="price-save">Save ₹398</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="purelane-dots" id="purelane-dots">
+        <button type="button" class="is-active" aria-label="Show one product"></button>
+        <button type="button" aria-label="Show two products"></button>
+        <button type="button" aria-label="Show three products"></button>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function () {
+  const stage = document.getElementById('purelane-product-stage');
+  if (!stage) return;
+
+  const slides = stage.querySelectorAll('.purelane-product-slide');
+  const dots = document.querySelectorAll('#purelane-dots button');
+
+  let current = 0;
+
+  function showSlide(index) {
+    current = index;
+
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('is-active', i === current);
+    });
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === current);
+    });
+  }
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', function () {
+      showSlide(index);
+    });
+  });
+
+  setInterval(function () {
+    showSlide((current + 1) % slides.length);
+  }, 3800);
+
+  showSlide(0);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Purelane Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "primary_text",
+      "label": "Primary button text",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_text",
+      "label": "Secondary button text",
+      "default": "How it works"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Purelane Hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,102 @@
+<section class="purelane-products" id="shop">
+  <div class="purelane-products__wrap">
+
+    <div class="purelane-products__header">
+      <span class="purelane-products__kicker">BESTSELLERS</span>
+      <h2>LOVED BY 30,000 HOMES</h2>
+
+      <div class="purelane-products__rule">
+        <i></i>
+        <span>⌁</span>
+        <i></i>
+      </div>
+    </div>
+
+    <div class="purelane-products__grid">
+
+      {% assign demo_product = collections.all.products.first %}
+
+      {% assign product_names = "TAP CLEANER & LIMESCALE REMOVER|KITCHEN CLEANER, FOAMING|COPPER, BRONZE & BRASS CLEANER|WASHING MACHINE CLEANER & DESCALER|TAP CLEANER & LIMESCALE REMOVER|KITCHEN CLEANER, FOAMING|COPPER, BRONZE & BRASS CLEANER|WASHING MACHINE CLEANER & DESCALER" | split: "|" %}
+
+      {% assign review_counts = "237|254|231|183|237|254|231|183" | split: "|" %}
+
+      {% for name in product_names %}
+
+        <article class="purelane-product-card">
+
+          <div class="purelane-product-card__image">
+
+            {% assign product_art = "p-tap" %}
+            {% case forloop.index %}
+              {% when 2 %}
+                {% assign product_art = "p-kitchen" %}
+              {% when 3 %}
+                {% assign product_art = "p-metal" %}
+              {% when 4 %}
+                {% assign product_art = "p-wm" %}
+            {% endcase %}
+
+            <span class="purelane-product-art {{ product_art }}" aria-hidden="true"></span>
+
+            {% if forloop.index <= 2 %}
+              <span class="purelane-product-card__badge">BEST SELLER</span>
+            {% elsif forloop.index == 3 %}
+              <span class="purelane-product-card__badge">TOP RATED</span>
+            {% else %}
+              <span class="purelane-product-card__badge">NEW</span>
+            {% endif %}
+
+          </div>
+
+          <div class="purelane-product-card__body">
+
+            <h3>{{ name }}</h3>
+
+            <div class="purelane-product-card__rating">
+              <span>★</span> 4.8 · {{ review_counts[forloop.index0] }} reviews
+            </div>
+
+            <div class="purelane-product-card__price">
+              <strong>₹200</strong>
+              <s>₹299</s>
+              <span>33% off</span>
+            </div>
+
+            {% if demo_product %}
+              <form method="post" action="{{ routes.cart_add_url }}">
+                <input
+                  type="hidden"
+                  name="id"
+                  value="{{ demo_product.selected_or_first_available_variant.id }}"
+                >
+                <input type="hidden" name="quantity" value="1">
+
+                <button
+                  type="submit"
+                  class="purelane-product-card__button"
+                >
+                  ADD TO CART
+                </button>
+              </form>
+            {% else %}
+              <button class="purelane-product-card__button">
+                ADD TO CART
+              </button>
+            {% endif %}
+
+          </div>
+
+        </article>
+
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Purelane Products",
+  "settings": []
+}
+{% endschema %}
